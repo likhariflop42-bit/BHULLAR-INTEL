@@ -27,15 +27,15 @@ footer{text-align:center;color:#778094;padding:35px;font-size:12px}
 </head>
 <body>
 <header>
-  <div style="text-align:center;padding:20px;color:#e9b949;background:#151d2b;border-radius:13px;margin-bottom:20px;">
-<h2 id="clock">00:00:00</h2>
-<p id="date"></p>
-<p>WELCOME TO BHULLAR INTEL</p>
-</div>
 <div class="logo">BHULLAR INTEL</div>
 <div class="tag">SMART INFORMATION & SECURITY CENTER</div>
 </header>
 <main>
+<div style="text-align:center;padding:20px;color:#e9b949;background:#151d2b;border-radius:13px;margin-bottom:20px;">
+<h2 id="clock">00:00:00</h2>
+<p id="date"></p>
+<p>WELCOME TO BHULLAR INTEL</p>
+</div>
 <h2>Welcome to Bhullar Intel</h2>
 <p style="color:#9ca3af">Your personal information and security dashboard.</p>
 <input class="search" id="search" placeholder="Search available tools...">
@@ -251,5 +251,19 @@ let q=e.target.value.toLowerCase();
 document.querySelectorAll(".card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none");
 });
 </script>
+  <script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-IN", {hour12:false});
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("en-IN");
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+    </script>
 </body>
 </html>
