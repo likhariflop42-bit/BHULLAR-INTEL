@@ -6,140 +6,244 @@
 <title>BHULLAR INTEL</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080b12;color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 16px;
- background:#111827;
- border-bottom:1px solid #30394b;
- text-align:center;
-}
+body{margin:0;background:#080b12;color:white;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#111827;border-bottom:1px solid #30394b;text-align:center}
 .logo{font-size:27px;font-weight:900;color:#e9b949;letter-spacing:2px}
 .tag{color:#9ca3af;font-size:12px;margin-top:7px}
 main{max-width:850px;margin:auto;padding:20px}
-.search{
- width:100%;padding:15px;border-radius:10px;
- border:1px solid #374151;background:#111827;
- color:white;font-size:16px;margin:15px 0;
-}
+.search,input,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #374151;background:#111827;color:white;font-size:15px;margin:8px 0}
 h2{font-size:19px;margin-top:25px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{
- background:#151d2b;border:1px solid #30394b;
- border-radius:13px;padding:18px 12px;
- min-height:110px;
-}
+.card{background:#151d2b;border:1px solid #30394b;border-radius:13px;padding:17px 12px;min-height:115px}
 .card strong{color:#e9b949;font-size:15px}
 .card p{color:#aab3c2;font-size:12px}
-button{
- background:#d9a72e;color:#101010;
- border:0;border-radius:7px;padding:10px 15px;
- font-weight:bold;cursor:pointer;
-}
-.result{
- background:#111827;border-radius:10px;
- padding:15px;margin-top:15px;color:#cbd5e1;
-}
+button{background:#d9a72e;color:#101010;border:0;border-radius:7px;padding:10px 15px;font-weight:bold;cursor:pointer;margin:5px 3px}
+.result{background:#111827;border:1px solid #30394b;border-radius:10px;padding:15px;margin-top:15px;color:#cbd5e1;overflow-wrap:anywhere}
+.result input,.result textarea{display:block}
+video,canvas{max-width:100%;border-radius:10px;margin-top:10px}
 footer{text-align:center;color:#778094;padding:35px;font-size:12px}
 @media(max-width:400px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">BHULLAR INTEL</div>
- <div class="tag">SMART INFORMATION & SECURITY CENTER</div>
+<div class="logo">BHULLAR INTEL</div>
+<div class="tag">SMART INFORMATION & SECURITY CENTER</div>
 </header>
 <main>
- <h2>Welcome to Bhullar Intel</h2>
- <p style="color:#9ca3af">Your personal information and security dashboard.</p>
+<h2>Welcome to Bhullar Intel</h2>
+<p style="color:#9ca3af">Your personal information and security dashboard.</p>
+<input class="search" id="search" placeholder="Search available tools...">
 
- <input class="search" id="search" placeholder="Search available tools...">
+<h2>Security Tools</h2>
+<div class="grid" id="tools">
+<div class="card"><strong>🔐 Password Checker</strong><p>Check password strength locally.</p><button onclick="passwordCheck()">Open</button></div>
+<div class="card"><strong>📧 Email Checker</strong><p>Validate email format.</p><button onclick="emailCheck()">Open</button></div>
+<div class="card"><strong>🔗 Link Checker</strong><p>Inspect a link's basic format.</p><button onclick="linkCheck()">Open</button></div>
+<div class="card"><strong>📱 Number Info</strong><p>Check number format.</p><button onclick="numberCheck()">Open</button></div>
+<div class="card"><strong>📷 QR Scanner</strong><p>Scan QR with camera or image.</p><button onclick="qrScanner()">Open</button></div>
+<div class="card"><strong>🛡️ Security Tips</strong><p>Learn account safety.</p><button onclick="tips()">Open</button></div>
+<div class="card"><strong>🔑 Password Generator</strong><p>Create random passwords.</p><button onclick="passwordGenerator()">Open</button></div>
+<div class="card"><strong>🔒 Text Encryptor</strong><p>Encrypt and decrypt text.</p><button onclick="textEncryptor()">Open</button></div>
+<div class="card"><strong>▦ QR Code Generator</strong><p>Create QR codes from text or links.</p><button onclick="qrGenerator()">Open</button></div>
+<div class="card"><strong>🌐 IP Address Info</strong><p>View your public IP address.</p><button onclick="ipInfo()">Open</button></div>
+<div class="card"><strong>🛡️ Website Security Check</strong><p>Check basic website indicators.</p><button onclick="websiteCheck()">Open</button></div>
+<div class="card"><strong>🧾 File Hash Checker</strong><p>Calculate SHA-256 file hash.</p><button onclick="fileHash()">Open</button></div>
+<div class="card"><strong>⚠️ Fake Message Awareness</strong><p>Learn to identify suspicious messages.</p><button onclick="fakeMessage()">Open</button></div>
+<div class="card"><strong>🎯 Cyber Safety Quiz</strong><p>Test your cyber safety knowledge.</p><button onclick="quiz()">Open</button></div>
+</div>
 
- <h2>Security Tools</h2>
- <div class="grid" id="tools">
-  <div class="card">
-   <strong>🔐 Password Checker</strong>
-   <p>Check password strength locally.</p>
-   <button onclick="passwordCheck()">Open</button>
-  </div>
-  <div class="card">
-   <strong>📧 Email Checker</strong>
-   <p>Validate an email address format.</p>
-   <button onclick="emailCheck()">Open</button>
-  </div>
-  <div class="card">
-   <strong>🔗 Link Checker</strong>
-   <p>Inspect a link's basic format.</p>
-   <button onclick="linkCheck()">Open</button>
-  </div>
-  <div class="card">
-   <strong>📱 Number Info</strong>
-   <p>Check phone number format and country code.</p>
-   <button onclick="numberCheck()">Open</button>
-  </div>
-  <div class="card">
-   <strong>📷 QR Scanner</strong>
-   <p>Read QR codes using your device.</p>
-   <button onclick="qrInfo()">Open</button>
-  </div>
-  <div class="card">
-   <strong>🛡️ Security Tips</strong>
-   <p>Learn how to protect your accounts.</p>
-   <button onclick="tips()">Open</button>
-  </div>
- </div>
- <div class="result" id="result">
-  Select a tool to get started.
- </div>
+<div class="result" id="result">Select a tool to get started.</div>
 </main>
 <footer>BHULLAR INTEL © 2026 | Security & Privacy First</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const result=document.getElementById('result');
-
+function show(html){result.innerHTML=html}
 function passwordCheck(){
- const p=prompt("Enter a sample password to check locally. Avoid using a real password:");
- if(p===null)return;
- let score=0;
- if(p.length>=12)score++;
- if(/[A-Z]/.test(p))score++;
- if(/[a-z]/.test(p))score++;
- if(/[0-9]/.test(p))score++;
- if(/[^A-Za-z0-9]/.test(p))score++;
- result.textContent="Password strength: "+(score>=4?"Strong":score>=3?"Medium":"Weak")+". This check is only a basic local estimate.";
+let p=prompt("Enter a sample password. Never use your real password:");
+if(p===null)return;
+let s=0;
+if(p.length>=12)s++;
+if(/[A-Z]/.test(p))s++;
+if(/[a-z]/.test(p))s++;
+if(/[0-9]/.test(p))s++;
+if(/[^A-Za-z0-9]/.test(p))s++;
+result.textContent="Password strength: "+(s>=4?"Strong":s>=3?"Medium":"Weak")+". Basic local estimate only.";
 }
 function emailCheck(){
- const e=prompt("Enter email address:");
- if(e===null)return;
- result.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)?"Email format looks valid.":"Invalid email format.";
+let e=prompt("Enter an email address:");
+if(e===null)return;
+result.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)?"Email format looks valid.":"Invalid email format.";
 }
 function linkCheck(){
- const l=prompt("Paste a link:");
- if(l===null)return;
- try{
-  const u=new URL(l);
-  result.textContent="URL format: "+u.protocol+" | Host: "+u.hostname+". This does not confirm the site is safe.";
- }catch{
-  result.textContent="Invalid URL format.";
- }
+let l=prompt("Paste a link:");
+if(l===null)return;
+try{let u=new URL(l);result.textContent="Protocol: "+u.protocol+" | Host: "+u.hostname+". Format check only, not a safety guarantee."}
+catch{result.textContent="Invalid URL format."}
 }
 function numberCheck(){
- const n=prompt("Enter a phone number with country code:");
- if(n===null)return;
- result.textContent="Digits: "+n.replace(/\D/g,"").length+". Format only; no private owner lookup is performed.";
-}
-function qrInfo(){
- result.textContent="QR scanning will be added in a future version.";
+let n=prompt("Enter a sample phone number:");
+if(n===null)return;
+result.textContent="Digits: "+n.replace(/\D/g,"").length+". Format only; no owner lookup.";
 }
 function tips(){
- result.textContent="Use unique passwords, enable two-factor authentication, never share OTPs, and avoid suspicious links.";
+show("<h3>🛡️ Security Tips</h3><p>1. Use unique passwords.</p><p>2. Enable two-factor authentication.</p><p>3. Never share OTPs.</p><p>4. Avoid suspicious links.</p><p>5. Keep your apps updated.</p><p>6. Never share private information with strangers.</p>");
 }
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.toLowerCase();
- document.querySelectorAll('.card').forEach(c=>{
-  c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none";
- });
+function passwordGenerator(){
+let length=Number(prompt("Password length (12 to 40):","16"));
+if(!Number.isInteger(length)||length<12||length>40){result.textContent="Choose a length from 12 to 40.";return}
+let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+let bytes=new Uint8Array(length);crypto.getRandomValues(bytes);
+let p=Array.from(bytes,b=>chars[b%chars.length]).join("");
+show("<h3>🔑 Generated Password</h3><p id='generated'></p><button onclick=\"copyGenerated()\">Copy password</button><p>Save it securely. Do not share it.</p>");
+document.getElementById("generated").textContent=p;
+}
+function copyGenerated(){
+navigator.clipboard.writeText(document.getElementById("generated").textContent).then(()=>alert("Copied")).catch(()=>alert("Copy not available"));
+}
+async function textEncryptor(){
+show(`<h3>🔒 Text Encryptor</h3>
+<p>Enter text and a private passphrase.</p>
+<textarea id="plain" placeholder="Enter text"></textarea>
+<input id="secret" type="password" placeholder="Passphrase">
+<button onclick="encryptText()">Encrypt</button>
+<button onclick="decryptText()">Decrypt</button>
+<textarea id="cipher" placeholder="Encrypted or decrypted result"></textarea>
+<p>Uses AES-GCM encryption in your browser. Keep your passphrase safe.</p>`);
+}
+async function deriveKey(pass,salt){
+let base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function toBase64(bytes){return btoa(String.fromCharCode(...bytes))}
+function fromBase64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function encryptText(){
+try{
+let p=document.getElementById("plain").value,pass=document.getElementById("secret").value;
+if(!p||!pass)throw Error("Enter text and passphrase.");
+let salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+let key=await deriveKey(pass,salt);
+let encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(p));
+document.getElementById("cipher").value=toBase64(salt)+"."+toBase64(iv)+"."+toBase64(new Uint8Array(encrypted));
+}catch(e){alert(e.message||"Encryption failed")}
+}
+async function decryptText(){
+try{
+let pass=document.getElementById("secret").value,parts=document.getElementById("cipher").value.trim().split(".");
+if(!pass||parts.length!==3)throw Error("Enter passphrase and valid encrypted text.");
+let key=await deriveKey(pass,fromBase64(parts[0]));
+let decrypted=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromBase64(parts[1])},key,fromBase64(parts[2]));
+document.getElementById("plain").value=new TextDecoder().decode(decrypted);
+}catch(e){alert("Decryption failed. Check your passphrase and encrypted text.")}
+}
+function qrGenerator(){
+show(`<h3>▦ QR Code Generator</h3><input id="qrtext" placeholder="Enter text or website URL"><button onclick="makeQR()">Generate QR</button><div id="qrout"></div>`);
+}
+function makeQR(){
+let t=document.getElementById("qrtext").value;
+let out=document.getElementById("qrout");out.innerHTML="";
+if(!t){out.textContent="Enter some text first.";return}
+if(typeof QRCode==="undefined"){out.textContent="QR library could not load. Check your internet connection.";return}
+new QRCode(out,{text:t,width:200,height:200});
+}
+let cameraStream=null;
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}}
+async function qrScanner(){
+stopCamera();
+show(`<h3>📷 QR Scanner</h3><button onclick="startCamera()">Start Camera</button>
+<p>Or upload a QR image:</p><input type="file" id="qrfile" accept="image/*">
+<div id="cameraArea"></div><p id="qrresult"></p>`);
+document.getElementById("qrfile").addEventListener("change",scanImage);
+}
+async function startCamera(){
+if(!("BarcodeDetector" in window)){alert("QR camera scanning is not supported by this browser. Try image upload.");return}
+try{
+let detector=new BarcodeDetector({formats:["qr_code"]});
+cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+let area=document.getElementById("cameraArea");
+area.innerHTML='<video id="qrvideo" autoplay playsinline></video><button onclick="stopCamera()">Stop Camera</button>';
+let video=document.getElementById("qrvideo");video.srcObject=cameraStream;
+await video.play();
+let scan=async()=>{
+if(!cameraStream)return;
+try{
+let codes=await detector.detect(video);
+if(codes.length){document.getElementById("qrresult").textContent="QR result: "+codes[0].rawValue;stopCamera();return}
+}catch(e){}
+requestAnimationFrame(scan);
+};
+scan();
+}catch(e){alert("Camera unavailable. Allow camera permission or use image upload.")}
+}
+async function scanImage(e){
+try{
+if(!("BarcodeDetector" in window)){alert("QR image scanning is not supported by this browser.");return}
+let file=e.target.files[0];if(!file)return;
+let bitmap=await createImageBitmap(file);
+let detector=new BarcodeDetector({formats:["qr_code"]});
+let codes=await detector.detect(bitmap);
+document.getElementById("qrresult").textContent=codes.length?"QR result: "+codes[0].rawValue:"No QR code detected.";
+}catch(e){alert("Could not scan this image.")}
+}
+async function ipInfo(){
+show("<h3>🌐 Public IP Information</h3><p>Requesting public IP from an external service...</p>");
+try{
+let r=await fetch("https://api.ipify.org?format=json");
+let d=await r.json();
+show("<h3>🌐 Public IP</h3><p>"+d.ip+"</p><p>Only your public IP is shown. No location or owner lookup.</p>");
+}catch(e){show("IP service unavailable.")}
+}
+function websiteCheck(){
+let l=prompt("Enter a website URL:");
+if(l===null)return;
+try{
+let u=new URL(l);
+let secure=u.protocol==="https:";
+show("<h3>Website indicators</h3><p>Host: "+u.hostname+"</p><p>HTTPS: "+(secure?"Yes":"No")+"</p><p>HTTPS encrypts the connection, but does not prove a website is trustworthy. Check the domain carefully.</p>");
+}catch(e){result.textContent="Invalid URL."}
+}
+async function fileHash(){
+show(`<h3>🧾 SHA-256 File Hash</h3><input type="file" id="hashfile"><button onclick="calculateHash()">Calculate Hash</button><p id="hashresult"></p>`);
+}
+async function calculateHash(){
+let f=document.getElementById("hashfile").files[0];
+if(!f){alert("Choose a file first.");return}
+try{
+let data=await f.arrayBuffer();
+let hash=await crypto.subtle.digest("SHA-256",data);
+document.getElementById("hashresult").textContent=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+}catch(e){alert("Hash calculation failed.")}
+}
+function fakeMessage(){
+show(`<h3>⚠️ Fake Message Awareness</h3>
+<p>Common warning signs:</p>
+<ul><li>Urgent threats or pressure.</li><li>Unexpected prize claims.</li><li>Requests for OTP, passwords or payment.</li><li>Unknown or misspelled website addresses.</li><li>Suspicious attachments.</li></ul>
+<p>Never click suspicious links. Verify using the official app or website.</p>`);
+}
+const questions=[
+["Someone asks for your OTP. What should you do?",["Share it","Keep it private","Post it online"],1],
+["You receive an unexpected prize link. What is safest?",["Open immediately","Forward it","Verify through official sources"],2],
+["What helps protect an account?",["Unique password and 2FA","Same password everywhere","Share password"],0],
+["A website has HTTPS. Does that guarantee it is genuine?",["Yes","No"],1]
+];
+let qi=0,score=0;
+function quiz(){
+qi=0;score=0;showQuestion();
+}
+function showQuestion(){
+if(qi>=questions.length){show("<h3>Quiz completed!</h3><p>Your score: "+score+"/"+questions.length+"</p><button onclick='quiz()'>Play Again</button>");return}
+let q=questions[qi];
+show("<h3>🎯 Cyber Safety Quiz</h3><p>Question "+(qi+1)+" of "+questions.length+"</p><h3>"+q[0]+"</h3>"+q[1].map((a,i)=>"<button onclick='answer("+i+")'>"+a+"</button>").join("<br>"));
+}
+function answer(i){
+if(i===questions[qi][2])score++;
+qi++;showQuestion();
+}
+document.getElementById("search").addEventListener("input",e=>{
+let q=e.target.value.toLowerCase();
+document.querySelectorAll(".card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none");
 });
 </script>
 </body>
