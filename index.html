@@ -39,7 +39,13 @@ footer{text-align:center;color:#778094;padding:35px;font-size:12px}
 <h2>Welcome to Bhullar Intel</h2>
 <p style="color:#9ca3af">Your personal information and security dashboard.</p>
 <input class="search" id="search" placeholder="Search available tools...">
-
+<div class="result" id="weatherBox">
+  <h2>🌤️ LIVE WEATHER</h2>
+  <p>City: Ludhiana</p>
+  <h2 id="temperature">Loading...</h2>
+  <p id="weatherStatus">Getting weather...</p>
+  <button onclick="loadWeather()">Refresh Weather</button>
+</div>
 <h2>Security Tools</h2>
 <div class="grid" id="tools">
 <div class="card"><strong>🔐 Password Checker</strong><p>Check password strength locally.</p><button onclick="passwordCheck()">Open</button></div>
@@ -265,5 +271,33 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
     </script>
+<script>
+async function loadWeather() {
+  const temp = document.getElementById("temperature");
+  const status = document.getElementById("weatherStatus");
+
+  temp.textContent = "Loading...";
+  status.textContent = "Getting live weather...";
+
+  try {
+    const response = await fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=30.9010&longitude=75.8573&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FKolkata"
+    );
+
+    const data = await response.json();
+    const current = data.current;
+
+    temp.textContent = current.temperature_2m + "°C";
+    status.textContent =
+      "Humidity: " + current.relative_humidity_2m + "%";
+
+  } catch (error) {
+    temp.textContent = "Unavailable";
+    status.textContent = "Check your internet connection.";
+  }
+}
+
+loadWeather();
+</script>
 </body>
 </html>
