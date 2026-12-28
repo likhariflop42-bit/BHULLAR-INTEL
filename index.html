@@ -52,6 +52,27 @@ footer{text-align:center;color:#778094;padding:35px;font-size:12px}
   <button onclick="loadNews()">Refresh News</button>
   <div id="newsContent"></div>
   </div>
+  <div class="result">
+  <h2>📊 BHULLAR INTEL ANALYTICS</h2>
+  <div class="grid">
+    <div class="card">
+      <strong id="totalTools">14</strong>
+      <p>Total Security Tools</p>
+    </div>
+    <div class="card">
+      <strong>ONLINE</strong>
+      <p>Dashboard Status</p>
+    </div>
+    <div class="card">
+      <strong id="currentDate">--</strong>
+      <p>Today's Date</p>
+    </div>
+    <div class="card">
+      <strong>ACTIVE</strong>
+      <p>System Status</p>
+    </div>
+  </div>
+  </div>
 <h2>Security Tools</h2>
 <div class="grid" id="tools">
 <div class="card"><strong>🔐 Password Checker</strong><p>Check password strength locally.</p><button onclick="passwordCheck()">Open</button></div>
@@ -342,6 +363,10 @@ async function loadNews() {
 }
 
 loadNews();
+  </script>
+  <script>
+document.getElementById("currentDate").textContent =
+  new Date().toLocaleDateString("en-IN");
   </script>
 </body>
 </html>
