@@ -27,6 +27,11 @@ footer{text-align:center;color:#778094;padding:35px;font-size:12px}
 </head>
 <body>
 <header>
+  <div style="text-align:center;padding:20px;color:#e9b949;background:#151d2b;border-radius:13px;margin-bottom:20px;">
+<h2 id="clock">00:00:00</h2>
+<p id="date"></p>
+<p>WELCOME TO BHULLAR INTEL</p>
+</div>
 <div class="logo">BHULLAR INTEL</div>
 <div class="tag">SMART INFORMATION & SECURITY CENTER</div>
 </header>
@@ -245,23 +250,6 @@ document.getElementById("search").addEventListener("input",e=>{
 let q=e.target.value.toLowerCase();
 document.querySelectorAll(".card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none");
 });
-</script>
-  <div id="live-info" style="text-align:center;padding:20px;color:#e9b949;">
-  <h2 id="clock">00:00:00</h2>
-  <p id="date"></p>
-  <p>WELCOME TO BHULLAR INTEL</p>
-</div>
-
-<script>
-function updateClock(){
-  const now = new Date();
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString("en-IN");
-  document.getElementById("date").textContent =
-    now.toDateString();
-}
-updateClock();
-setInterval(updateClock,1000);
 </script>
 </body>
 </html>
