@@ -305,5 +305,43 @@ async function loadWeather() {
 
 loadWeather();
 </script>
+  <script>
+async function loadNews() {
+  const box = document.getElementById("newsContent");
+  box.innerHTML = "Loading latest news...";
+
+  try {
+    const url = "https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/asia/india/rss.xml";
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!data.items || data.items.length === 0) {
+      throw new Error("No news");
+    }
+
+    box.innerHTML = "";
+
+    data.items.slice(0, 8).forEach(item => {
+      const article = document.createElement("p");
+      const link = document.createElement("a");
+
+      link.href = item.link;
+      link.textContent = item.title;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.color = "#e9b949";
+
+      article.appendChild(link);
+      box.appendChild(article);
+    });
+
+  } catch (error) {
+    box.textContent = "News unavailable. Try again later.";
+  }
+}
+
+loadNews();
+  </script>
 </body>
 </html>
