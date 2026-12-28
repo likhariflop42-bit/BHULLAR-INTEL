@@ -256,7 +256,7 @@ function updateClock() {
   const now = new Date();
 
   document.getElementById("clock").textContent =
-    now.toLocaleTimeString("en-IN", {hour12:false});
+    now.toLocaleTimeString("en-IN", {hour12:true});
 
   document.getElementById("date").textContent =
     now.toLocaleDateString("en-IN");
